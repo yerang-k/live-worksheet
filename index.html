@@ -1536,7 +1536,15 @@
       });
 
       renderAll();
+      applyHelpdesk();
     }
+
+    // 앱 도우미(💬) 버튼: 교사가 쓰는 화면(보관함·교사용·분할 시연)에서만 보이고 학생용 화면에서는 숨김
+    function applyHelpdesk() {
+      if (!window.AppHelpdesk) return;
+      if (currentView === 'student') AppHelpdesk.hide(); else AppHelpdesk.show();
+    }
+    window.addEventListener('load', applyHelpdesk);  // 위젯 스크립트가 늦게 읽혀도 현재 화면에 맞게 다시 적용
 
     // 모드 전환
     function togglePacingMode(checked) {
@@ -1967,5 +1975,6 @@
       window.open(url, '_blank', 'width=520,height=850');
     }
   </script>
+  <script src="https://yerang-k.github.io/app-helpdesk/widget.js" data-app="yerang-k/live-worksheet" data-show="manual" defer></script>
 </body>
 </html>
